@@ -10,14 +10,23 @@
 5. run "**_phrest install_**" to apply the changes made;
 
 
+***
 
 To accelarate the development and management of your project you can use the command "**_phrest create [entity] [name] [values...]_**" to generate a controller class or model class depending on the value of the [entity] parameter (controller/model).
 
 
 You can add routes to your app in the **_/app/Routes.php_** file. Just follow the examples already created in that file.
 
+Example:
+
+`    $router->get('/apps', 'AppController::index');`
+
+`    $router->post('/apps', 'AppController::create');`
+
+`    $router->get('/apps/{id}', 'AppController::view')->patterns(["id" => "/[a-zA-Z0-9]/"]);`
 
 
+***
 
 This framework uses _Eloquent ORM_ to create representations of your database table, just use this objects as you would use in a Laravel dev envoirment.
 
