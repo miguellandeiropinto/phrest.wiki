@@ -2,7 +2,7 @@
 
 Your app Controllers are located at /app/controllers.
 
-You can create a controller with the phrest script, this PHP script allows you to manage you project. [See PhRest CLI.](sdf)
+You can create a controller with the phrest script, this PHP script allows you to manage you project. [See PhRest CLI.](https://github.com/miguellandeiropinto/phrest/wiki/PhRest-CLI)
 
 Open a command prompt window in the root of your project and enter the _/bin_ directory.
 
