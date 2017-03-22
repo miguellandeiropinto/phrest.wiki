@@ -1,6 +1,6 @@
 # Response
 
-You can find the Response class at **_/system/http directory_**.
+You can find the Response class at **_/system/http_** directory.
 
 Bellow are some usefull methods and properties:
 
