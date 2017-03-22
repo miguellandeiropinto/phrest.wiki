@@ -12,16 +12,14 @@ To create a controller execute the **_create_** command
 
 This command will create a AppsController.php in your controllers directory. This file contains a class AppsController wich extends a base Controller class, there you can define the methods you need to match your routes.
 
-             public function index ( Request Request, Response Response ){
-                  # code
-             }
+Every controller method has 2 arguments, `Request $request` object and the `Response $response` object.
 
              public function view ( Request $request, Response $response ){
-                  # code
-                  $query = $request->params['id'];
-                  $json = Test::where('id', $query)->orwhere('name', $query)->get()->encodeJSON()->encodedJSON;
-                  $response->setData( $json );
-                  $response->send();
+                  $id = $request->params['id'];
+                  $XMLStr = Test::where('id', $id)->orwhere('name', $query)->get()->encodeXML()->encodedXML;
+                  $response->setHeaders(["Content-Type" => "application/xml"])
+                           ->ok($XMLStr)
+                           ->send();
              }
 
 In the next page will look more into Models.
