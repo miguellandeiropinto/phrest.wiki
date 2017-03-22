@@ -8,38 +8,40 @@ Open a command prompt window in the root of your project and enter the _/bin_ di
 
 To create a controller execute the **_create_** command
 
-`phrest create controller AppsController`
+```batch
+   phrest create controller AppsController
+```
 
 This command will create a AppsController.php in your controllers directory. This file contains a class AppsController wich extends a base Controller class, there you can define the methods you need to match your routes.
 
 Every controller method has 2 arguments, `Request $request` object and the `Response $response` object.
 
 ```php
-             namespace MyApp\Controllers;
+   namespace MyApp\Controllers;
         
-             use System\Http\Controller;
-             use System\Http\Request;
-             use System\Http\Response;
-             use MyApp\Models\Test;
+   use System\Http\Controller;
+   use System\Http\Request;
+   use System\Http\Response;
+   use MyApp\Models\Test;
              
-             class TestController extends Controller {
+   class TestController extends Controller {
 
-                 public function view ( Request $request, Response $response ){
+       public function view ( Request $request, Response $response ){
 
-                      $id = $request->params['id'];
+           $id = $request->params['id'];
 
-                      $XMLStr = Test::where('id', $id)
-                                    ->orwhere('name', $query)
-                                    ->get()
-                                    ->encodeXML()
-                                    ->encodedXML;
+           $XMLStr = Test::where('id', $id)
+                         ->orwhere('name', $query)
+                         ->get()
+                         ->encodeXML()
+                         ->encodedXML;
 
-                      $response->setHeaders(["Content-Type" => "application/xml"])
-                               ->ok($XMLStr)
-                              ->send();
+           $response->setHeaders(["Content-Type" => "application/xml"])
+                    ->ok($XMLStr)
+                    ->send();
 
-                 }
-             }
+        }
+   }
 ```
 
 In the next page will look more into Models.
