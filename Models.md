@@ -55,7 +55,7 @@ Let's say you want the element <a:id> to be an attribute of the <a:app> element.
            $arrXml = [
                'name' => $xmlRoot,
                'attributes' => [ $this->nsMark .'id' => $this->attributes['id'],
-               'values' => [
+               'value' => [
                    $this->nsMark . 'name' => $this->attributes['name']
                ]
            ];
