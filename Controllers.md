@@ -14,7 +14,7 @@ This command will create a AppsController.php in your controllers directory. Thi
 
 Every controller method has 2 arguments, `Request $request` object and the `Response $response` object.
 
-
+```php
              namespace MyApp\Controllers;
         
              use System\Http\Controller;
@@ -40,6 +40,7 @@ Every controller method has 2 arguments, `Request $request` object and the `Resp
 
                  }
              }
+```
 
 In the next page will look more into Models.
 
