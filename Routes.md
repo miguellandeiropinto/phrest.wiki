@@ -20,14 +20,18 @@ To define a url resource as parameter you should put the name of your variable b
 
 You can define regular expressions and the framework will check if it matches your pattern, like so:
 
+```php
         $router->get("/apps/{id}, 'AppController::view')
-               ->patterns(["id" => "/[a-zA-Z0-9]/"])`
+               ->patterns(["id" => "/[a-zA-Z0-9]/"]);
+```
 
 You can also require authorization:
 
+```php
         $router->get('/apps/{id}', 'AppController::view')
                ->patterns(["id" => "/[a-zA-Z0-9]/"])
                ->requires(['auth']);
+```
 
 To handle authorization go to the **_/app/Actions.php_** file and add the following actions:
 
