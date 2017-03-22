@@ -43,8 +43,31 @@ Let's say you want the element <a:id> to be an attribute of the <a:app> element.
             
        function serializeXML($service, $include, $exclude) {
 
+           $service->namespaceMap = [$this->nsUri => $this->xmlNamespace];
 
-        }
+           $writer = new \Sabre\Xml\Writer();
 
+           $writer->openMemory();
+           $writer->setIndent(true);
+
+           $xmlRoot = $this->nsMark . $this->xmlRoot;
+ 
+           $arrXml = [
+               'name' => $xmlRoot,
+               'attributes' => [ $this->nsMark .'id' => $this->attributes['id'],
+               'values' => [
+                   $this->nsMark . 'name' => $this->attributes['name']
+               ]
+           ];
+
+           $writer->write($arrXml);
+
+           $str = $writer->outputMemory();
+           $writer->flush(true);
+
+           return $str;
+       }
+
+This method will be executed when you call `$model->encodeXML()` and returns a string representation of the XML generated.
 
 Once you got the data you need you just need to build your response.
