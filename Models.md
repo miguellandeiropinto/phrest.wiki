@@ -4,7 +4,24 @@ Your models files are located at **_/app/models_** To create a model class execu
 
 `phrest create model App apps_tbl ['name'] app apps myappns`
 
-This command will create a _App.php_ file on your models. This class will be associated to the _apps_tbl_ and only the field [`name`] can be updated, you can add more fields like you'd do in a an array `['name', 'app_id']`, `app`is the root element of the model, `apps` is the root element of a collection of models and `myappns` is your XML namespace.
+This command will create a _App.php_ file on your models.
+This class will be associated to the _apps_tbl_ and only the field [`name`] can be updated, you can add more fields like you'd do in a an array `['name', 'app_id']`. 
+`app`is the root element of the model, `apps` is the root element of a collection of models and `myappns` is your XML namespace.
+
+
+    namespace MyApp\Models;
+
+    use System\Database\Model;
+
+    class App extends Model {
+      
+       protected $table = "apps";
+       protected $fillable = ['name'];
+       protected $xmlNamespace = "a";
+       protected $xmlRoot = "app";
+       protected $collectionXmlRoot = "apps";
+
+    }
 
 This class extends the **_Eloquent_** class used in the **_Laravel framework_**.
 
