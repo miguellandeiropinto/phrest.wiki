@@ -31,7 +31,7 @@ You can also require authorization:
 
 To handle authorization go to the **_/app/Actions.php_** file and add the following actions:
 
-* _AuthorizeRoute_
-* _onUnauthorizedRoute_
+* **_AuthorizeRoute_** - Returns (bool);
+* **_onUnauthorizedRoute_** - Send response.
 
 `
