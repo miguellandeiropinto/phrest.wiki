@@ -13,6 +13,8 @@ To create a controller execute the **_create_** command
 This command will create a AppsController.php in your controllers directory. This file contains a class AppsController wich extends a base Controller class, there you can define the methods you need to match your routes.
 
 Every controller method has 2 arguments, `Request $request` object and the `Response $response` object.
+
+
              namespace MyApp\Controllers;
         
              use System\Http\Controller;
