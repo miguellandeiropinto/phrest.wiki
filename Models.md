@@ -2,9 +2,9 @@
 
 Your models files are located at **_/app/models_** To create a model class execute the following command.
 
-`phrest create model App apps_tbl ['name'] myappns apps`
+`phrest create model App apps_tbl ['name'] app apps myappns`
 
-This command will create a _App.php_ file on your models. This class will be associated to the _apps_tbl_ and only the field [`name`] can be updated, you can add more fields like you'd do in a an array `['name', 'app_id']`, `myappns` is your XML namespace and `apps` is the name of the root element of XML structure that eventually will be generated. 
+This command will create a _App.php_ file on your models. This class will be associated to the _apps_tbl_ and only the field [`name`] can be updated, you can add more fields like you'd do in a an array `['name', 'app_id']`, `app`is the root element of the model, `apps` is the root element of a collection of models and `myappns` is your XML namespace.
 
 This class extends the **_Eloquent_** class used in the **_Laravel framework_**.
 
@@ -18,12 +18,33 @@ In order to use a model class in any controller file just tell PHP interpreter t
 
 `use MyApp\Models\App;`
 
-Now you can use tha App object to communicate with the database;
+Now you can use the App object to communicate with the database;
 
       $query = $request->params['id'];
       $app = App::where('id', $query)->orwhere('name', $query)->get();
-      $json = $app->encodeJSON()->encodedJSON;
       
-The `$app->encodeJSON()`method parses your results to JSON, and stores in the `->encodedJSON` property.
+If you want to parse the attributes of a model or collection to a XML structure call:
+
+       `(string) $model->encodeXML($includeAttributes = null, $excludeAttributes = null)->encodedXML;`
+
+If instead you want to parse to a JSON document you can call:
+
+       `(string) $model->encodeJSON($includeAttributes = null, $excludeAttributes = null)->encodedJSON;`
+
+The methods above generate a standard XML Element like the example bellow:
+
+
+       <a:app xmlns:a="http://www.example.org/">
+           <a:id>1</a:id>
+           <a:name>Rest</a:name>
+       </a:app>
+
+Let's say you want the element <a:id> to be an attribute of the <a:app> element. To do so you can define how your model attributes will be parsed, in your model class file add the method:
+            
+       function serializeXML($service, $include, $exclude) {
+
+
+        }
+
 
 Once you got the data you need you just need to build your response.
