@@ -4,13 +4,13 @@ You can define your app routes in **_/app/Routes.php_** file.
 In your _Routes.php_ file you can access the `$router` object and set how many routes you need.
 
 It supports 7 request methods:
-* GET `$router->get(string $path = "/apps, string $callback = 'AppController::get');`
-* POST `$router->post(string $path = "/apps, string $callback = 'AppController::post');`
-* PUT `$router->put(string $path = "/apps/{id}, string $callback = 'AppController::put');`
-* DELETE `$router->delete(string $path = "/apps/{id}, string $callback = 'AppController::delete');`
-* PATCH `$router->patch(string $path = "/apps/{id}, string $callback = 'AppController::delete');`
-* HEAD `$router->head(string $path = "/apps/{id}, string $callback = 'AppController::delete');`
-* OPTIONS `$router->options(string $path = "/apps/{id}, string $callback = 'AppController::delete');`
+* GET `$router->get($path = "/apps, $callback = 'AppController::get');`
+* POST `$router->post($path = "/apps, $callback = 'AppController::post');`
+* PUT `$router->put($path = "/apps/{id}, $callback = 'AppController::put');`
+* DELETE `$router->delete($path = "/apps/{id}, $callback = 'AppController::delete');`
+* PATCH `$router->patch($path = "/apps/{id}, $callback = 'AppController::patch');`
+* HEAD `$router->head($path = "/apps/{id}, $callback = 'AppController::head');`
+* OPTIONS `$router->options($path = "/apps/{id}, $callback = 'AppController::options');`
 
 
 
