@@ -18,7 +18,7 @@ There are several system actions:
     {
         $h = [
             "Accept-Language" => "\\MyApp\\\Headers\\AcceptLanguageHeader"
-        ]
+        ];
 
         return array_merge( $headers , $h);
     }
