@@ -11,3 +11,19 @@ There are several system actions:
 * **_onRouteNotFound_** - to handle when theres no matching routes on your app.
 * **_RegisterHeadersParsers_** - to add custom parsers for specific headers.
 * **_RegisterResponseContentTypes_** - to define your app available content-types.
+
+```php
+
+    function MyApp_RegisterHeaders ($headers)
+    {
+        $h = [
+            "Accept-Language" => "\\MyApp\\\Headers\\AcceptLanguageHeader"
+        ]
+
+        return array_merge( $headers , $h);
+    }
+    $ActionsManager->addAction('RegisterHeadersParsers', 'MyApp_ResgisterHeaders');
+
+
+```
+
